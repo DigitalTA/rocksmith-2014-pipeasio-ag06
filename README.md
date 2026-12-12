@@ -2,7 +2,7 @@
 
 Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppID **221680**) on **CachyOS/Arch** using **PipeASIO** (M0n7y5/pipeasio) on **Proton 11.0-3**, with the **Yamaha AG06/AG03 USB interface** as both output and guitar input. Verified 2026-12-12. This repository and the work documented here were created with Hermes agent.
 
-> **YOUR SOUND DEVICE IS MANUAL AND USER-SPECIFIC.** The PipeASIO input device in `~/.config/pipeasio/config.ini` (or the `pipeasio-settings` GUI) must be set to *your* device. The example in this repo is the AG06's ALSA input (`alsa_input.usb-Yamaha_Corporation_AG06_AG03-00.analog-stereo.2`). In this setup the input only worked after switching the PipeASIO input device from a custom entry to the AG06 — you must do the equivalent for your interface. The blank input device shown by the `pipeasio-manage` *target manager* GUI is the wrong GUI; the driver settings live in `~/.config/pipeasio/config.ini` / the `pipeasio-settings` GUI.
+> **YOUR SOUND DEVICE IS MANUAL AND USER-SPECIFIC.** The PipeASIO input device in `~/.config/pipeasio/config.ini` (or the `pipeasio-settings` GUI) must be set to *your* device. The example in this repo is the AG06's PipeWire/PulseAudio source name (`alsa_input.usb-Yamaha_Corporation_AG06_AG03-00.analog-stereo`). Note that `arecord -l` shows the ALSA card/device (`card 5: AG06AG03 ... device 0`, i.e. `hw:5,0`), while the PipeASIO input_device is the PipeWire/PulseAudio source name — different namings for the same device; the config uses the source name (no `.2` suffix). In this setup the input only worked after switching the PipeASIO input device from a custom entry to the AG06 — you must do the equivalent for your interface. The blank input device shown by the `pipeasio-manage` *target manager* GUI is the wrong GUI; the driver settings live in `~/.config/pipeasio/config.ini` / the `pipeasio-settings` GUI.
 
 > **Low volume is a hardware issue, not a software/PipeASIO issue.** In this setup Rocksmith complained about low volume after input started working; it is attributed to the guitar/interface gain (hardware), not to the ASIO/PipeASIO stack. Do not spend hours chasing it in software.
 
@@ -75,11 +75,16 @@ Optional / helper packages (standard Arch repos unless noted):
    inputs = 2
    outputs = 2
    buffer_size = 256
+   fixed_buffer_size = 1
    sample_rate = 48000
-   input_device = <your ALSA input device>
    auto_connect = 1
+   follow_device_clock = 0
+   realtime = 0
+   output_device =
+   input_device = <your ALSA input device>
+   node_name =
    ```
-   The example here is `alsa_input.usb-Yamaha_Corporation_AG06_AG03-00.analog-stereo.2` (the AG06). **You must replace this with your own device/channel** — the input only worked after switching from a custom entry to the AG06. The `pipeasio-manage` *target manager* GUI showing the input device blank is the wrong GUI; the driver settings are `~/.config/pipeasio/config.ini` / the `pipeasio-settings` GUI.
+   The example here is `alsa_input.usb-Yamaha_Corporation_AG06_AG03-00.analog-stereo` (the AG06; the PipeWire/PulseAudio source name — `arecord -l` shows the ALSA card/device `card 5 ... device 0` = `hw:5,0`, a different naming for the same device; no `.2` suffix). **You must replace this with your own device/channel** — the input only worked after switching from a custom entry to the AG06. The `pipeasio-manage` *target manager* GUI showing the input device blank is the wrong GUI; the driver settings are `~/.config/pipeasio/config.ini` / the `pipeasio-settings` GUI.
 7. **Launch with the Steam UI Play** (not `steam -applaunch`; that can leave Steam runtime + Dolphin windows and no game). If the window does not appear:
    - Kill the stuck `umu-run` / `pipeasio-check` / `regsvr32` / `waitforexitandrun` / `iscriptevaluator` / `SteamLaunch` processes for 221680.
    - Remove the stale `compatdata/221680/pfx.lock` only if no process holds it (`fuser` check).

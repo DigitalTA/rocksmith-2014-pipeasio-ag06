@@ -47,7 +47,7 @@ Save the next person time. These are the approaches/commands that were tried and
 ## `pipeasio-manage` GUI showing the input device as blank — wrong GUI / wrong settings location
 
 - The blank input device in the `pipeasio-manage` GUI is the **target manager** GUI, not the PipeASIO driver settings. The driver settings are `~/.config/pipeasio/config.ini` (or the `pipeasio-settings` GUI).
-- The input only worked after switching the PipeASIO input device from a **custom entry** to the **AG06** (`alsa_input.usb-Yamaha_Corporation_AG06_AG03-00.analog-stereo.2`). The custom entry did not carry the guitar signal. Friends must set their own device/channel manually.
+- The input only worked after switching the PipeASIO input device from a **custom entry** to the **AG06** (`alsa_input.usb-Yamaha_Corporation_AG06_AG03-00.analog-stereo`, the PipeWire/PulseAudio source name — note `arecord -l` shows the ALSA card/device `card 5 ... device 0` = `hw:5,0`, a different naming for the same device). The custom entry did not carry the guitar signal. Friends must set their own device/channel manually.
 - The `pipeasio-manage` target manager is for installing/managing prefixes (and its GUI/CLI needs the yaml-cpp fix); it is not where the ALSA input device is configured.
 
 ## Proton 9.0-203 / old prefix registration — did not show devices
