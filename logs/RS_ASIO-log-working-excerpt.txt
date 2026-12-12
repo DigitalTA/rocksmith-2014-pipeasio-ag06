@@ -1,0 +1,20 @@
+Working RS_ASIO-log excerpt (Rocksmith 2014 Remastered, AppID 221680, PipeASIO v1.9.1, Proton 11.0-3, AG06).
+Verified 2026-12-12. The full log lives in the game dir: .../Rocksmith2014/RS_ASIO-log.txt
+
+ASIO input channels (PipeASIO):
+  0 - active: 0, channel: 0, group: 0, isInput: 1, type: ASIOSTFloat32LSB, name: in_1
+  1 - active: 0, channel: 1, group: 0, isInput: 1, type: ASIOSTFloat32LSB, name: in_2
+  0 - active: 0, channel: 0, group: 0, isInput: 0, type: ASIOSTFloat32LSB, name: out_1
+  1 - active: 0, channel: 1, group: 0, isInput: 0, type: ASIOSTFloat32LSB, name: out_2
+
+RSAsioDeviceEnum::UpdateAvailableDevices - input[0] requesting ASIO driver: PipeASIO / OK
+RSAsioDeviceEnum::UpdateAvailableDevices - input[2] requesting ASIO driver: PipeASIO / OK
+DebugDeviceEnum::UpdateAvailableDevices - 1 render devices, 2 capture devices
+
+{ASIO IN 0} ... Initialize - actual buffer duration: 5ms (256 frames)
+{ASIO IN 2} ... Initialize - actual buffer duration: 5ms (256 frames)
+
+{ASIO IN 0} DebugWrapperCaptureClient::GetBuffer / ReleaseBuffer NumFramesRead: 256
+{ASIO IN 2} DebugWrapperCaptureClient::GetBuffer / ReleaseBuffer NumFramesRead: 256
+
+... (repeating capture frames; audio in/out confirmed)
