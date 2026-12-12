@@ -1,6 +1,6 @@
 # Rocksmith 2014 Remastered + PipeASIO + Yamaha AG06 on Linux
 
-Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppID **221680**) on **CachyOS/Arch** using **PipeASIO** (M0n7y5/pipeasio) on **Proton 11.0-3**, with the **Yamaha AG06/AG03 USB interface** as both output and guitar input. Verified 2026-12-12.
+Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppID **221680**) on **CachyOS/Arch** using **PipeASIO** (M0n7y5/pipeasio) on **Proton 11.0-3**, with the **Yamaha AG06/AG03 USB interface** as both output and guitar input. Verified 2026-12-12. This repository and the work documented here were created with Hermes agent.
 
 > **YOUR SOUND DEVICE IS MANUAL AND USER-SPECIFIC.** The PipeASIO input device in `~/.config/pipeasio/config.ini` (or the `pipeasio-settings` GUI) must be set to *your* device. The example in this repo is the AG06's ALSA input (`alsa_input.usb-Yamaha_Corporation_AG06_AG03-00.analog-stereo.2`). In this setup the input only worked after switching the PipeASIO input device from a custom entry to the AG06 — you must do the equivalent for your interface. The blank input device shown by the `pipeasio-manage` *target manager* GUI is the wrong GUI; the driver settings live in `~/.config/pipeasio/config.ini` / the `pipeasio-settings` GUI.
 
@@ -16,7 +16,7 @@ Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppI
 
 ## Target / versions
 
-- Rocksmith 2014 Remastered, Steam AppID **221680** (the main game; the FUBAR variant is separate — see below).
+- Rocksmith 2014 Remastered, Steam AppID **221680**.
 - **Proton 11.0-3** (`proton-11.0-3-x86_64`), CachyOS/Arch. Proton 9/8 with the new-WoW64 PipeASIO path did not work.
 - **PipeASIO v1.9.1-20261211** (the tested files in `~/.local/lib/wine`). The manager's v1.10.1 is optional; its install hangs on `umu-run` (see `THINGS-THAT-DID-NOT-WORK.md`).
 - RS-ASIO (the game's ASIO wrapper) with the `RS_ASIO.ini` below.
@@ -28,6 +28,20 @@ Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppI
 - Your audio interface connected; know its ALSA input device name (`arecord -l` / `arecord -L` / `pactl list sources`).
 - For the optional `pipeasio-manage` CLI/GUI: the Arch `yaml-cpp` 0.9.0 `libyaml-cpp.so.0.9.0` in `~/.local/lib` with a `libyaml-cpp.so.0.9` symlink (see `THINGS-THAT-DID-NOT-WORK.md`). The working setup below does **not** require the manager.
 - No root/sudo is needed; everything is user-local (`~/.local`, the Steam compatdata prefix).
+
+## Packages (CachyOS/Arch)
+
+Required:
+- **PipeASIO** v1.9.1-20261211 (or v1.10.1): the M0n7y5/pipeasio **GitHub releases** (the DLLs/so files) installed to `~/.local/lib/wine`, as done here. It is also in the **AUR** as `pipeasio` (build), `pipeasio-bin` (prebuilt), or `pipeasio-git` (git master) — e.g. `paru -S pipeasio` / `yay -S pipeasio-bin`; the AUR package installs system-wide under `/usr`, including the 32-bit WoW64 front end since 1.8.1-2. This setup used the GitHub release files, not the AUR/system-wide install.
+- **Steam + Proton 11.0-3** for 221680: the Steam client (native on CachyOS) with the Proton 11.0-3 compatibility tool selected; the Proton is the Steam compatibility tool, not a separate package in this setup.
+- **Rocksmith 2014 Remastered** (Steam AppID 221680).
+
+Optional / helper packages (standard Arch repos unless noted):
+- `yaml-cpp` (Arch **standard repo**; provides `libyaml-cpp.so.0.9`) — only for the optional `pipeasio-manage` CLI/GUI. (The 0.9.0 package was downloaded from the Arch archive, standard repo, not AUR.)
+- `alsa-utils` (Arch **standard repo**) — `arecord -l` / `arecord -L` / `aplay -l` to find the ALSA input device.
+- `psmisc` (Arch **standard repo**) — `fuser` in `scripts/cleanup-stuck-launch.sh`.
+- `git` / `gh` (Arch **standard repos**) — clone/push this repo (the `gh` for the GitHub).
+- An AUR helper (`paru` / `yay`) only if you choose the AUR PipeASIO package above. (`paru` is in the Arch extra/standard repos; `yay` is commonly installed from the AUR — check your mirror.)
 
 ## Steps
 
@@ -72,7 +86,6 @@ Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppI
    - `scripts/cleanup-stuck-launch.sh` does the cleanup.
 8. **Verify:** `RS_ASIO-log.txt` should show the PipeASIO `ASIO IN 0` / `ASIO IN 2` capture and `NumFramesRead: 256` (see `logs/RS_ASIO-log-working-excerpt.txt`). Audio in/out works. The low volume is hardware.
 9. **Optional manager:** the `pipeasio-manage` CLI works after the yaml-cpp fix; the Rocksmith target is `steam:781ff3db26c8c09447ab17b4`, status `needs-repair` (the register-tool install is not manager-managed). The manager install/repair to v1.10.1 hangs on `umu-run`; the working setup does not need it. The manager GUI needs the yaml-cpp lib on the loader path/restart; its blank input device is the wrong GUI.
-10. **FUBAR variant:** the `Rocksmith2014FUBAR` directory has its own `RS_ASIO.ini` (the same PipeASIO mapping) but is a separate variant; the documented working target here is the main 221680. The same ASIO/PipeASIO approach applies, but adjust the game dir/prefix/AppID as needed.
 
 ## Files
 
@@ -88,6 +101,7 @@ Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppI
 - rs_asio issue #629 (32-bit / new WoW64 requirement): https://github.com/mdias/rs_asio/issues/629
 - The older Reddit guide (WineASIO/JACK approach — see what did not work): the r/rocksmith thread referenced in the session history.
 - Arch `yaml-cpp` package (for the optional manager): https://archive.archlinux.org/packages/extra/yaml-cpp/
+- AUR `pipeasio` / `pipeasio-bin` / `pipeasio-git`: https://aur.archlinux.org/packages?query=pipeasio
 
 ## Low volume
 

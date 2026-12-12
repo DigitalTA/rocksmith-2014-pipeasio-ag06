@@ -1,6 +1,6 @@
 # Things that did NOT work (Rocksmith 2014 + PipeASIO / AG06)
 
-Save the next person time. These are the approaches/commands that were tried and failed, or that were only partially successful. The working setup is in `README.md`.
+Save the next person time. These are the approaches/commands that were tried and failed, or that were only partially successful. The working setup is in `README.md`. Created with Hermes agent.
 
 ## WineASIO + JACK (the original approach) — did not work via Steam
 
@@ -61,10 +61,6 @@ Save the next person time. These are the approaches/commands that were tried and
 
 - Old log entries showing only `WineASIO`, PipeASIO requests "failed", and `0 render devices, 0 capture devices` are from the failed WineASIO/JACK/Proton 9 attempts. The working log shows the PipeASIO `in_1`/`in_2` channels, `input[0]`/`input[2]` OK, `1 render devices, 2 capture devices`, and the `ASIO IN 0`/`ASIO IN 2` capture with `NumFramesRead: 256`.
 - The `amdxcffx64.dll` copy error and the old "No audio output device" screen are symptoms of the failed/stuck launch, not the final working state.
-
-## FUBAR variant
-
-- `Rocksmith2014FUBAR` has its own `RS_ASIO.ini` (the same PipeASIO mapping) but is a separate variant; the documented working target here is the main **221680** `Rocksmith2014`. The FUBAR log had the "needs new WoW64 / WINEDLLPATH" error; do not assume the FUBAR prefix/launch is configured the same way. The same ASIO/PipeASIO approach applies, but adjust the game dir/prefix/AppID as needed.
 
 ## Low volume
 
