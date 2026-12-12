@@ -24,6 +24,7 @@ Archival record of a working setup for **Rocksmith 2014 Remastered** (Steam AppI
 ## Prerequisites
 
 - PipeASIO v1.9.1 (or v1.10.1) files: `i386-windows/pipeasio32.dll`, `x86_64-windows/pipeasio64.dll`, `x86_64-unix/pipeasio32.so`, `pipeasio64.so`. From the [M0n7y5/pipeasio](https://github.com/M0n7y5/pipeasio) releases (or the manager's `~/.local/share/pipeasio/versions`).
+- rs_asio files (the Rocksmith ASIO wrapper) from https://github.com/mdias/rs_asio — installed previously; keep them with the game/prefix as needed.
 - Steam with **Proton 11.0-3** selected for 221680 (Properties > Compatibility).
 - Your audio interface connected; know its ALSA input device name (`arecord -l` / `arecord -L` / `pactl list sources`).
 - For the optional `pipeasio-manage` CLI/GUI: the Arch `yaml-cpp` 0.9.0 `libyaml-cpp.so.0.9.0` in `~/.local/lib` with a `libyaml-cpp.so.0.9` symlink (see `THINGS-THAT-DID-NOT-WORK.md`). The working setup below does **not** require the manager.
@@ -99,6 +100,7 @@ Optional / helper packages (standard Arch repos unless noted):
 
 - PipeASIO: https://github.com/M0n7y5/pipeasio
 - rs_asio issue #629 (32-bit / new WoW64 requirement): https://github.com/mdias/rs_asio/issues/629
+- rs_asio (the Rocksmith ASIO wrapper/driver files — installed previously): https://github.com/mdias/rs_asio
 - The older Reddit guide (WineASIO/JACK approach — see what did not work): the r/rocksmith thread referenced in the session history.
 - Arch `yaml-cpp` package (for the optional manager): https://archive.archlinux.org/packages/extra/yaml-cpp/
 - AUR `pipeasio` / `pipeasio-bin` / `pipeasio-git`: https://aur.archlinux.org/packages?query=pipeasio
